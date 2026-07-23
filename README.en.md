@@ -1,15 +1,18 @@
 # meeting-scribe
 
+**Your AI meeting scribe: recordings → context-aware minutes, locally**
+
 English | [中文](README.md)
 
 > Turn a pile of unlistened recordings into speaker-attributed, structured meeting
 > minutes with todos — confirmed with you, auto-filed by project, drafted for
-> delivery — and it **gets more accurate the more you use it**. A Claude Code skill;
-> transcription runs 100% locally via whisper.cpp.
+> delivery — and it **gets more accurate the more you use it**. An agent skill that
+> transcribes 100% locally via whisper.cpp; works with Claude Code, Codex, or any
+> AI coding assistant that can follow a SKILL.md.
 
 Drop a recording from your computer or phone into an inbox folder — or just say
-"**I have a new recording**" and let it find the file itself. Claude will: transcribe
-locally (with hallucination detection and rescue) → diarize speakers → check with you
+"**I have a new recording**" and let it find the file itself. Your assistant will:
+transcribe locally (with hallucination detection and rescue) → diarize speakers → check with you
 what kind of meeting each one was and whether you have an agenda or prior notes to
 feed it → analyze through your glossary and project cards → produce minutes /
 decisions / todos / a mind map plus scene-specific deliverables → bring you its
@@ -19,7 +22,8 @@ becomes a draft in your drafts folder, chat gets a ≤10-line plain-text digest.
 three-hour meeting costs you the record button and one click on Send.
 
 No dedicated AI recorder gadget needed: **your phone and laptop are the recording
-end**; transcription stays on your machine, intelligence lives in your own Claude.
+end**; transcription stays on your machine, intelligence lives in your own AI
+assistant.
 
 ## Why not just another transcription tool
 
@@ -41,7 +45,7 @@ Transcription tools stop at audio → text. This skill tackles the three harder 
 
 - **Fully local transcription**: whisper.cpp with deliberate power/speed tuning
   (P-cores only, sleep-proof, output validation); audio never leaves your machine —
-  the analysis layer runs in your own Claude session
+  the analysis layer runs in your own AI assistant's session
 - **"I have a new recording" just works**: three-layer discovery — inbox dirs →
   Voice Memos library → Spotlight whole-disk recent-audio search (finds audio someone
   sent you over chat, too); after processing it offers to adopt that folder into your
@@ -63,7 +67,8 @@ Transcription tools stop at audio → text. This skill tackles the three harder 
   the library is treated as strictly read-only
 - **Cloud-sync-safe**: local scratch dir, byte-count verification, independent
   re-checks — OneDrive/iCloud/Dropbox sync jitter can't corrupt a batch
-- **Parallel at scale**: ≥3 files fan out to concurrent Claude subagents
+- **Parallel at scale**: ≥3 files fan out to concurrent subagents (assistants
+  without subagent support fall back to sequential processing)
 
 ## Three touchpoints, everything else autonomous
 
@@ -79,15 +84,18 @@ rules, term confirmations feed the glossary.
 
 ## Quick start
 
-Requires macOS + [Claude Code](https://claude.com/claude-code) + Homebrew.
+Requires macOS + an AI coding assistant that can execute agent skills (Claude Code,
+Codex, …) + Homebrew.
 
 ```bash
 brew install whisper-cpp ffmpeg
+# Claude Code users: cloning into the skills dir makes it auto-discoverable
 git clone https://github.com/tengfei0114us/meeting-scribe.git ~/.claude/skills/meeting-scribe
+# Other assistants: clone anywhere and point your agent at SKILL.md (or reference it from AGENTS.md)
 ~/.claude/skills/meeting-scribe/bin/download-model.sh large-v3-turbo   # ~1.6GB; add --mirror in mainland China
 ```
 
-Open Claude Code and say: **"process my recordings"**.
+Open your AI assistant and say: **"process my recordings"**.
 
 First run triggers an interview-style setup — where recordings arrive, who you are,
 where minutes should be filed, who you work with — and generates everything under
@@ -125,8 +133,9 @@ uncertain attributions go through the review loop instead of being guessed.
 **whisperX rescue** — `~/.meeting-scribe/.venv-whisperx` with `pip install whisperx`.
 Optional: without it the rescue ladder skips straight to slice-and-retranscribe.
 
-**Voice Memos source** — enable during setup and grant your Claude client Full Disk
-Access. The skill only ever copies out of the library; deletion stays yours, in the app.
+**Voice Memos source** — enable during setup and grant your AI assistant's desktop
+app Full Disk Access. The skill only ever copies out of the library; deletion stays
+yours, in the app.
 
 ## Delivery (optional, after archiving)
 
@@ -164,8 +173,8 @@ open-sourced. Every rule earned its place:
 - Chinese meeting WER ~10-15% (worse far-field) — exactly why the flywheel and the
   "numbers are `[TBD]` placeholders" iron rule exist
 - Local diarization is at the open-source ceiling, not magic
-- Transcription is local; the analysis layer runs in your Claude session under your
-  environment's data policies
+- Transcription is local; the analysis layer runs in your AI assistant session under
+  your environment's data policies
 - macOS-first (Voice Memos / caffeinate / P-core detection / Mail.app drafts); the
   core pipeline runs on Linux with those gracefully degraded
 

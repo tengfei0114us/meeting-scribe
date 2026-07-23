@@ -32,7 +32,7 @@ Interview the user conversationally (their language), then generate their state.
    whisper initial prompt).
 6. **People**: frequent collaborators (name + role) to seed the glossary.
 7. **Voice Memos** (macOS only): also scan the Apple Voice Memos library? If yes, tell
-   them it may require Full Disk Access for their Claude client.
+   them it may require Full Disk Access for the AI assistant's app.
 8. **Timezone**: does the device clock differ from the team's timezone? If so record a
    `timezone_note`.
 
@@ -77,7 +77,7 @@ Sources:
   scan `*.m4a` AND `*.qta` (the newer container; mp4 family, ffmpeg reads it).
   - `Operation not permitted` → skip source B, continue, and in the final report tell
     the user: System Settings → Privacy & Security → Full Disk Access → add their
-    Claude client. Never interrupt the run for this.
+    AI assistant's app. Never interrupt the run for this.
   - Titles live in `CloudRecordings.db`, not filenames:
     `sqlite3 "file:$VM_DIR/CloudRecordings.db?mode=ro" "SELECT ZCUSTOMLABEL,
     CAST(ZDURATION AS INT) FROM ZCLOUDRECORDING WHERE ZPATH='<file>'"`.
@@ -219,7 +219,8 @@ no materials.
 - **≥ 3 files**: dispatch one general-purpose subagent per file in a single message
   (max ~10 concurrent). Each prompt must be self-contained: fill the template in
   `<skill>/prompts/subagent_analysis.md` (it has slots for the assigned scene and
-  supporting materials).
+  supporting materials). No subagent capability in this harness → process the files
+  sequentially with the same per-file procedure instead.
 
 Validate every JSON: `category`/`title`/`routing_hint` required; strip `/\:*?"<>|`
 from title, cap 30 chars; empty `date` → infer from transcript or filename timestamps.

@@ -1,9 +1,12 @@
 # meeting-scribe
 
+**会议录音 → AI 纪要 · 你的 AI 会议书记员**
+
 [English](README.en.md) | 中文
 
 > 把「堆积如山没人听的录音」变成「带发言人的结构化纪要 + 待办 + 一步到发送」，
-> 而且**越用越准**。一个 Claude Code skill，转写 100% 本地跑（whisper.cpp）。
+> 而且**越用越准**。转写 100% 本地跑（whisper.cpp）；一个 Agent Skill，
+> Claude Code、Codex 等能执行 skill 的 AI 编程助手都能用。
 
 电脑或手机录的音，丢进收件目录——或者干脆只说一句「**本地有录音**」，让它自己
 把文件找出来。然后它会：本地转写（含幻觉检测与补救）→ 说话人分离 → 和你确认这是
@@ -13,7 +16,7 @@
 十行内的纯文本短版。三个小时的会，你只需要按下录音键和点一次发送。
 
 不需要为此再买一支 AI 录音笔：**你的手机和电脑就是录音端**，转写在你自己的电脑上，
-智能在你自己的 Claude 里。
+智能在你自己的 AI 助手里。
 
 ## 为什么不是又一个转写工具
 
@@ -31,7 +34,7 @@
 ## 核心特性
 
 - **全本地转写**：whisper.cpp + 功耗调优参数（只用性能核、防待机、产物校验），
-  录音内容不出你的电脑；分析层走你自己的 Claude 会话
+  录音内容不出你的电脑；分析层走你自己的 AI 助手会话
 - **说一句「本地有录音」就能找到文件**：收件目录 → 语音备忘录库 → Spotlight 全盘
   近 48 小时音频三层自动发现（微信里别人发来的录音也翻得到），选定后还会提议把
   该目录收编进收件目录，配置随真实使用自己长出来
@@ -48,7 +51,8 @@
   原库铁律只读
 - **云同步目录安全**：本地工作目录 + 字节数校验 + 独立复核，OneDrive/iCloud/Dropbox
   的同步抖动坑全部防住
-- **批量并行**：≥3 个文件自动派并行 Claude 子 agent，各自独立分析互不串扰
+- **批量并行**：≥3 个文件自动派并行子 agent，各自独立分析互不串扰（助手不支持
+  子 agent 时自动退回逐个处理）
 
 ## 架构
 
@@ -58,7 +62,7 @@ flowchart LR
     W --> T[whisper.cpp 转写<br/>幻觉检测/补救]
     T --> D[说话人分离<br/>可选·自动降级]
     D --> S{你确认：哪种会？<br/>有材料可参考吗？}
-    S --> C[Claude 分析<br/>词表+项目卡+场景卡]
+    S --> C[AI 分析<br/>词表+项目卡+场景卡]
     C --> M[纪要+场景交付物]
     M --> Q{存疑词批量确认}
     Q --> R[按项目归档]
@@ -87,15 +91,17 @@ flowchart LR
 
 ## 快速开始
 
-依赖：macOS + [Claude Code](https://claude.com/claude-code) + Homebrew。
+依赖：macOS + 一个能执行 Agent Skill 的 AI 编程助手（Claude Code、Codex 等）+ Homebrew。
 
 ```bash
 brew install whisper-cpp ffmpeg
+# Claude Code 用户：clone 进 skills 目录即自动识别
 git clone https://github.com/tengfei0114us/meeting-scribe.git ~/.claude/skills/meeting-scribe
+# 其他助手：clone 到任意位置，让助手读仓库里的 SKILL.md（或在 AGENTS.md 里引用它）
 ~/.claude/skills/meeting-scribe/bin/download-model.sh large-v3-turbo   # 约1.6GB；大陆网络加 --mirror
 ```
 
-然后打开 Claude Code，说：
+然后打开你的 AI 助手，说：
 
 > 处理录音
 
@@ -146,7 +152,7 @@ python3 -m venv ~/.meeting-scribe/.venv-whisperx
 
 ### 语音备忘录源（iPhone 用户的杀手锏）
 
-初始化时选择开启，并给你的 Claude 客户端授予「完全磁盘访问权限」（系统设置 →
+初始化时选择开启，并给你的 AI 助手（桌面 App）授予「完全磁盘访问权限」（系统设置 →
 隐私与安全性）。iPhone 上随手录的音走 iCloud 同步落到 Mac，下次「处理录音」自动
 进管线。**skill 对语音备忘录库永远只读**——只复制出来，删除永远由你在 App 里操作。
 
@@ -212,15 +218,15 @@ python3 -m venv ~/.meeting-scribe/.venv-whisperx
 
 - 中文会议 WER 约 10-15%（远场更高）——所以才需要纠错飞轮和数字铁律
 - 说话人分离是本地开源方案的天花板水平，不是魔法（见上文诚实版说明）
-- 转写全本地；**分析层**（纪要生成）走你的 Claude 会话，遵循你所在环境的数据政策
+- 转写全本地；**分析层**（纪要生成）走你的 AI 助手会话，遵循你所在环境的数据政策
 - macOS 优先（语音备忘录/caffeinate/性能核检测/Mail.app 草稿）；Linux 上核心管线
   可跑，以上各项自动降级
 
 ## 目录结构
 
 ```
-meeting-scribe/            # 本仓库（机制层，clone 到 ~/.claude/skills/）
-  SKILL.md                 # Claude 的编排流程
+meeting-scribe/            # 本仓库（机制层，clone 后交给你的 AI 助手）
+  SKILL.md                 # AI 助手的编排流程
   bin/                     # 转写/分离/合并/词表编译/模型下载脚本
   prompts/                 # 分析 prompt + 模板（词表/项目卡/场景卡/输出模板）
   config.example.yaml

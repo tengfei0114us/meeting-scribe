@@ -1,6 +1,6 @@
 # meeting-scribe configuration
 # Lives at ~/.meeting-scribe/config.yaml (first-run setup creates it for you —
-# just tell Claude "process my recordings" and answer a few questions).
+# just tell your AI assistant "process my recordings" and answer a few questions).
 # All values below are EXAMPLES. Nothing here is read from the repo itself.
 
 # --- Who you are ---
