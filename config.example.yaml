@@ -1,0 +1,40 @@
+# meeting-scribe configuration
+# Lives at ~/.meeting-scribe/config.yaml (first-run setup creates it for you —
+# just tell Claude "process my recordings" and answer a few questions).
+# All values below are EXAMPLES. Nothing here is read from the repo itself.
+
+# --- Who you are ---
+# One line used by the analysis prompt to anchor perspective (who "I/we" means,
+# which side of a negotiation you sit on, who todos default to).
+user_identity: "Jane Zhang, Head of Growth at Nebula Software (fictional example)"
+
+# --- Languages ---
+transcribe_language: zh   # whisper language code for inbox files; "auto" if unpredictable
+output_language: zh       # language of minutes/summaries/todos; transcripts keep the original
+
+# --- Sources ---
+inbox_dirs:
+  - ~/Recordings/inbox    # drop audio files here (date subfolders are fine)
+voice_memos_source: false # macOS only: also scan the Apple Voice Memos library (strictly read-only)
+
+# --- Archiving ---
+# routing_hint → destination directory. The analysis step assigns each recording a
+# hint; "personal" and "fallback" are required keys, everything else is yours to
+# define (one route per client / project / meeting series).
+routes:
+  product_sync: ~/Documents/meetings/product-sync
+  client_acme:  ~/Documents/meetings/clients/acme
+  personal:     ~/Documents/voice-notes
+  fallback:     ~/Documents/meetings/_needs-sorting
+processed_archive: ~/Recordings/inbox/.processed   # audio lands here after success (YYYY-MM subdirs)
+
+# --- Whisper initial-prompt header ---
+# One sentence describing what your recordings usually are, ending so a keyword
+# list can follow. gen_whisper_prompt.py prepends this to the glossary terms.
+context_hint: "This recording is an internal work meeting at a software company. Key terms:"
+
+# --- Advanced (defaults are fine for almost everyone) ---
+# work_dir: ~/.meeting-scribe/_work  # transcription scratch; MUST be a plain local
+#                                    # disk path, never inside OneDrive/iCloud/Dropbox
+# timezone_note: ""                  # e.g. "Device clock is UTC-8 but the team runs on
+#                                    # UTC+8 — date all minutes in Beijing time"

@@ -1,0 +1,26 @@
+# User state never belongs in this repo — it lives in ~/.meeting-scribe/ by design.
+# These patterns are a safety net in case someone points MEETING_SCRIBE_HOME at a clone.
+config.yaml
+glossary.md
+whisper_prompt.txt
+routing.yaml
+_work/
+logs/
+models/
+.venv*/
+*.local.*
+
+# Audio / transcript artifacts must never be committed
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.qta
+*.srt
+*.speakers.txt
+*.diar.json
+*.namemap.json
+
+# OS / tooling noise
+.DS_Store
+__pycache__/
