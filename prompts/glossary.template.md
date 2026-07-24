@@ -72,4 +72,6 @@
 
 **维护铁律**：本文件每次改动后必须跑
 `python3 <skill_dir>/bin/gen_whisper_prompt.py`
+（`<skill_dir>` = 你 clone 本仓库的位置，例如 `~/.claude/skills/meeting-scribe`；
+首跑把本文件实例化到 `~/.meeting-scribe/glossary.md` 时，这里应替换成你本机的实际路径）
 ——不跑，新词只能事后纠错，转写层永远不会变准（这是整个系统"越用越准"的唯一机制）。

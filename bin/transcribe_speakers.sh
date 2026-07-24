@@ -24,7 +24,10 @@ BASE="$(basename "${AUDIO%.*}")"
 SRT="$DIR/$BASE.srt"
 
 # 1. whisper.cpp transcription → BASE.srt / BASE.txt
-"$SCRIPT_DIR/transcribe.sh" "$AUDIO" "$LANG_CODE" >&2 || { echo "transcription failed" >&2; exit 1; }
+# Preserve transcribe.sh's exit code (esp. 6 = degenerate) so the caller's rescue
+# ladder still fires; collapsing it to 1 would make a degenerate run look like a
+# generic failure and get the file silently skipped.
+"$SCRIPT_DIR/transcribe.sh" "$AUDIO" "$LANG_CODE" >&2 || { rc=$?; echo "transcription failed (exit $rc)" >&2; exit "$rc"; }
 
 # 2-4. diarization (only if the venv exists; any failure degrades, never blocks minutes)
 if [ -x "$VENV" ] && [ -f "$SRT" ]; then

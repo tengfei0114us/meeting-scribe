@@ -38,7 +38,8 @@ Interview the user conversationally (their language), then generate their state.
 
 Then: `mkdir -p $SCRIBE/{projects,scenes,models,_work,logs}`; write `config.yaml`
 (follow `<skill>/config.example.yaml`); instantiate `<skill>/prompts/glossary.template.md`
-→ `$SCRIBE/glossary.md` filled with their answers; copy `<skill>/prompts/projects/_INDEX.md`,
+→ `$SCRIBE/glossary.md` filled with their answers (replacing the `<skill_dir>` placeholder
+in its maintenance-rule line with this skill's real path); copy `<skill>/prompts/projects/_INDEX.md`,
 all of `<skill>/prompts/scenes/`, and the right `output_template.*.md` →
 `$SCRIBE/output_template.md`; offer to draft their first real project card from a short
 description of a current project; run `python3 <skill>/bin/gen_whisper_prompt.py`;
